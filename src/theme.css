@@ -1,0 +1,67 @@
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2191-2193, U+2212;
+}
+/* Stand-in for the original's light News Gothic. Only the regular weight is loaded, so bold
+   text is thickened by the browser exactly as on the original. */
+@font-face {
+  font-family: 'News Cycle Fit';
+  src: url('@fontsource/news-cycle/files/news-cycle-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 101%;
+  ascent-override: 98%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --navy: #2b246d;
+  --navy-dark: #201b5a;
+  --navy-tint: #ebe9f4;
+  --navy-wash: #f5f4fa;
+  --amber: #faa41a;
+  --amber-icon: #e89200;
+  --amber-text: #c77f00;
+  --amber-soft: #fde1a6;
+  --amber-bg: #fef3db;
+  --ink: #0f0f14;
+  --body: #4e4e57;
+  --muted: #6e6e78;
+  --grey: #9c9ca6;
+  --line: #cfcfd6;
+  --fill: #f4f4f6;
+  --page: #fafafa;
+  --white: #ffffff;
+  --drop: #fbfcfe;
+  --red: #b3261e;
+  --red-bg: #fdecea;
+  --green: #1b7a43;
+  --green-bg: #e5f4ea;
+
+  --head: 'Source Sans 3', 'Myriad Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --text: 'NewsGoth Lt BT', 'News Cycle Fit', 'News Gothic', 'Franklin Gothic Book', 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  --r-xs: 5px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 9px;
+  --r-xl: 12px;
+  --r-card: 18px;
+  --r-pill: 999px;
+
+  --shadow-card: rgba(43, 36, 109, 0.08) 0 2px 6px, rgba(43, 36, 109, 0.06) 0 8px 20px;
+  --shadow-logo: rgba(43, 36, 109, 0.12) 0 8px 20px;
+  --shadow-tab: rgba(0, 0, 0, 0.08) 0 1px 2px;
+}
