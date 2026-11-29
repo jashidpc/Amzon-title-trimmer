@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { faChevronRight, faRotateRight, faScissors, faTriangleExclamation } from '@fortawesome/free-solid-svg-icons'
 import { Icon } from './components/ui'
+import { About, Footer, Mark, ThemeToggle, Wordmark } from './components/brand'
 import { brand, DEFAULT_LIMIT, HIGHLIGHT_LIMIT } from './brand'
 import { buildHighlights, len, rewrite } from './lib/rewrite'
 import { pasteSheet, titleRows } from './lib/sheet'
@@ -74,22 +75,26 @@ export default function App() {
     <>
       <div className="topbar">
         <div className="wrap">
-          <div className="mark">
-            <div className="mark-logo"><img src="./logo.svg" alt={brand.name} /></div>
+          <a className="mark" href={brand.site} target="_blank" rel="noopener noreferrer" aria-label={`${brand.person} website`}>
+            <Mark />
             <div>
-              <div className="mark-name">{brand.name}</div>
+              <div className="mark-name"><Wordmark /></div>
               <div className="mark-tag">{brand.tagline}</div>
             </div>
+          </a>
+          <div className="bar-tools">
+            <ThemeToggle />
+          <button className="reset" id="resetTop" onClick={reset} aria-label="New Optimisation"><Icon of={faRotateRight} /><span>New Optimisation</span></button>
           </div>
-          <button className="reset" id="resetTop" onClick={reset}><Icon of={faRotateRight} />New Optimisation</button>
         </div>
       </div>
 
       <div className="wrap">
         <header className="hero">
+          <div className="hero-badge"><i />{brand.badge}</div>
           <div className="hero-title" role="heading" aria-level={1}><Icon of={faScissors} />{brand.product}</div>
-          <p>75-Character Title Checker · <b>Made by {brand.name} {brand.suffix}</b> · Shorten your titles first, before Amazon does</p>
-          <div className="notice"><Icon of={faTriangleExclamation} />From July 27, 2026 — Amazon will shorten titles longer than 75 characters</div>
+          <p>75-Character Title Checker · <b>Made by {brand.person}</b> · Shorten your titles first, before Amazon does</p>
+          <div className="notice"><Icon of={faTriangleExclamation} />Since July 27, 2026 — Amazon may rewrite titles longer than 75 characters</div>
         </header>
 
         <ol className="steps" aria-label="Steps">
@@ -131,15 +136,8 @@ export default function App() {
           </section>
         </main>
 
-        <footer className="foot">
-          <div className="foot-mark">
-            <div className="foot-logo"><img src="./logo.svg" alt={brand.name} /></div>
-            <span><b>{brand.name}</b> {brand.suffix}</span>
-          </div>
-          <div className="foot-tag">{brand.tagline}</div>
-          <p>Stay ahead of the change. Made for sellers who would like to keep the final say on how their titles read.</p>
-          <p className="fine">All of your titles stay here in this browser — <b>nothing is ever sent anywhere</b>. · Made by {brand.name} {brand.suffix} · Private</p>
-        </footer>
+        <About />
+        <Footer />
       </div>
     </>
   )
