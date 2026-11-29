@@ -51,7 +51,8 @@ export default function App() {
     setItems(
       titleRows(source).map(({ row, title, sku }, id) => {
         const r = rewrite(title, settings)
-        const highlights = settings.toHighlights ? buildHighlights(r.removed, HIGHLIGHT_LIMIT) : ''
+        // Highlights need a title within the limit first, and must not repeat title words.
+        const highlights = settings.toHighlights && len(r.title) <= settings.limit ? buildHighlights(r.removed, HIGHLIGHT_LIMIT, r.title) : ''
         return {
           id, row, sku, original: title, title: r.title, auto: r.title, log: r.log, highlights, autoHighlights: highlights,
           approved: len(r.title) <= settings.limit && r.title === title,

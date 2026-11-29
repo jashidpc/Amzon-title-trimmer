@@ -198,12 +198,14 @@ export function rewrite(original: string, s: Settings): Rewrite {
   return { title: restore(t), log, removed: removed.map(restore) }
 }
 
-/** Turns what was cut from a title into a short highlights line. */
-export function buildHighlights(removed: string[], limit: number) {
+/** Turns what was cut from a title into a short highlights line: the reasons it stands out, never the title's own words. */
+export function buildHighlights(removed: string[], limit: number, title = '') {
+  const inTitle = new Set(title.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean))
   const out: string[] = []
   const seen = new Set<string>()
   for (const raw of removed) {
-    let p = raw.replace(/\s+/g, ' ').trim()
+    const words = raw.replace(/\s+/g, ' ').trim().split(' ').filter((w) => !inTitle.has(w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')))
+    let p = words.join(' ').replace(/^[\s,;:|–—-]+|[\s,;:|–—-]+$/g, '').trim()
     if (!p || seen.has(p.toLowerCase())) continue
     p = p[0].toUpperCase() + p.slice(1)
     if (len([...out, p].join('; ')) > limit) continue
