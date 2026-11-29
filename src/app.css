@@ -215,3 +215,11 @@ a.btn { text-decoration: none; font-family: var(--head); }
   .item .tail { grid-column: 2; }
   .loaded label { margin-left: 0; }
 }
+
+/* Search terms */
+.terms { display: grid; gap: 10px; margin-top: 12px; }
+.terms textarea.field { min-height: 110px; }
+.terms-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.terms-row .counter { margin: 0; }
+.counter.warn { color: var(--warn-text); }
+.terms-preview { word-break: break-word; font-family: var(--mono); font-size: 13px; }
