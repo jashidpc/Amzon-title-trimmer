@@ -12,10 +12,13 @@ import Review from './steps/Review'
 import Highlights from './steps/Highlights'
 import Download from './steps/Download'
 
+/** Phrases whose words must not be split apart by trimming (e.g. "BPA Free"). */
+const PROTECTED_DEFAULTS = ['BPA Free', 'BPA-Free', 'Sugar Free', 'Gluten Free', 'Food Grade', 'Non Stick', 'Dishwasher Safe', 'Leakproof']
+
 const STEPS = ['Upload', 'Configure', 'Review', 'Highlights', 'Download']
 const DEFAULTS: Settings = {
   limit: DEFAULT_LIMIT, onlyOver: true, promo: true, symbols: true, repeats: true, units: true, filler: true,
-  ampersand: true, fixCaps: true, toHighlights: true, protectedWords: [],
+  ampersand: true, fixCaps: true, toHighlights: true, protectedWords: [...PROTECTED_DEFAULTS],
 }
 
 export default function App() {
