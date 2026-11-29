@@ -68,9 +68,14 @@ function findTitle(rows: string[][]) {
   // Category reports stack several header rows; the machine name (item_name) wins.
   for (const names of [['item_name'], TITLE]) {
     for (let i = 0; i < Math.min(10, rows.length); i++) {
-      const col = findCol(rows[i], names)
-      // "Item Name" labels can sit above the machine names, so prefer the exact spelling.
-      if (col >= 0 && (names.length > 1 || /item_name/i.test(rows[i][col]))) return { row: i, col }
+      // Check every matching column: a "Item Name" label can share a row with the item_name column.
+      const cells = rows[i].map(norm)
+      for (const n of names) {
+        for (let col = cells.indexOf(n); col >= 0; col = cells.indexOf(n, col + 1)) {
+          // "Item Name" labels can sit above the machine names, so prefer the exact spelling.
+          if (names.length > 1 || /item_name/i.test(rows[i][col])) return { row: i, col }
+        }
+      }
     }
   }
   return null

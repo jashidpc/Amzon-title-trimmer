@@ -40,6 +40,7 @@ export default function Review({ items, limit, update, approve, onBack, onNext }
   function saveDraft() {
     if (!editing) return
     const title = draft.trim()
+    if (!title || len(title) > limit) return
     if (title !== editing.title) {
       update(editing.id, { title, approved: true, log: [...editing.log, { rule: 'Edited by you', detail: `Was “${editing.title}”` }] })
     }
@@ -106,7 +107,7 @@ export default function Review({ items, limit, update, approve, onBack, onNext }
         <div className="actions">
           <button className="btn ghost back" onClick={() => setDraft(editing?.auto ?? '')}>Use suggestion</button>
           <button className="btn ghost" onClick={() => setEditing(null)}>Cancel</button>
-          <button className="btn" disabled={!draftLength} onClick={saveDraft}>Save</button>
+          <button className="btn" disabled={!draftLength || draftLength > limit} onClick={saveDraft}>Save</button>
         </div>
       </Modal>
       <Modal title="Change Log" open={!!logFor} onClose={() => setLogFor(null)}>
