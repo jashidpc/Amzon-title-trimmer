@@ -26,28 +26,33 @@
 }
 
 :root {
-  --navy: #2b246d;
-  --navy-dark: #201b5a;
-  --navy-tint: #ebe9f4;
-  --navy-wash: #f5f4fa;
-  --amber: #faa41a;
-  --amber-icon: #e89200;
-  --amber-text: #c77f00;
-  --amber-soft: #fde1a6;
-  --amber-bg: #fef3db;
-  --ink: #0f0f14;
-  --body: #4e4e57;
-  --muted: #6e6e78;
-  --grey: #9c9ca6;
-  --line: #cfcfd6;
-  --fill: #f4f4f6;
-  --page: #fafafa;
-  --white: #ffffff;
-  --drop: #fbfcfe;
-  --red: #b3261e;
-  --red-bg: #fdecea;
-  --green: #1b7a43;
-  --green-bg: #e5f4ea;
+  /* Palette from the jashidpc.com theme: near-black, lime accent, zinc greys. */
+  color-scheme: dark;
+  --bar: #050505;
+  --accent: #a7ff00;
+  --accent-hover: #bdff3d;
+  --on-accent: #050505;
+  --accent-tint: #1d2a07;
+  --accent-wash: #141a0a;
+  --warn: #ff5e00;
+  --warn-text: #ff9a5c;
+  --warn-line: #5a2a0c;
+  --warn-bg: #1f1109;
+  --ink: #ffffff;
+  --body: #a1a1aa;
+  --muted: #a1a1aa;
+  --grey: #52525b;
+  --line: #3f3f46;
+  --edge: #27272a;
+  --fill: #1c1c1f;
+  --page: #050505;
+  --surface: #111111;
+  --drop: #0a0a0a;
+  --chip: #ffffff;
+  --red: #ff8a8a;
+  --red-bg: #2a1012;
+  --green: #a7ff00;
+  --green-bg: #1d2a07;
 
   --head: 'Source Sans 3', 'Myriad Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --text: 'NewsGoth Lt BT', 'News Cycle Fit', 'News Gothic', 'Franklin Gothic Book', 'Helvetica Neue', Arial, sans-serif;
@@ -61,7 +66,7 @@
   --r-card: 18px;
   --r-pill: 999px;
 
-  --shadow-card: rgba(43, 36, 109, 0.08) 0 2px 6px, rgba(43, 36, 109, 0.06) 0 8px 20px;
-  --shadow-logo: rgba(43, 36, 109, 0.12) 0 8px 20px;
-  --shadow-tab: rgba(0, 0, 0, 0.08) 0 1px 2px;
+  --shadow-card: rgba(0, 0, 0, 0.5) 0 8px 24px;
+  --shadow-logo: rgba(167, 255, 0, 0.18) 0 0 20px;
+  --shadow-tab: rgba(0, 0, 0, 0.4) 0 1px 2px;
 }
